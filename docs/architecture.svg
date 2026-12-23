@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 810" role="img" aria-labelledby="t d">
+<title id="t">mingraph architecture</title>
+<desc id="d">Your code calls either a pipeline of steps or an agent. Both reach OpenAI, Anthropic or Ollama through one BaseLLM interface. The agent also uses memory, a tool registry and observers.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1e293b}
+.head{font-size:19px;font-weight:700}.group{font-size:16px;font-weight:700}.name{font-size:15px;font-weight:600}.sub{font-size:13px;fill:#475569}
+.page{fill:#fff;stroke:#cbd5e1}.frame{fill:#f8fafc;stroke:#64748b;stroke-width:1.5}.panel{fill:#eef2f7;stroke:#cbd5e1}
+.box{fill:#fff;stroke:#64748b;stroke-width:1.3}.core{fill:#dbeafe;stroke:#2563eb;stroke-width:1.6}.ext{fill:#fef3c7;stroke:#b45309;stroke-width:1.3}
+.line{fill:none;stroke:#475569;stroke-width:1.6}.dash{stroke-dasharray:5 4}
+</style>
+<rect x="1" y="1" width="1218" height="808" rx="14" class="page"/>
+<rect x="200" y="28" width="990" height="652" rx="14" class="frame"/>
+<text x="222" y="54" class="head" text-anchor="start">mingraph</text>
+<rect x="30" y="222" width="130" height="100" rx="8" class="ext"/>
+<text x="95.0" y="260.0" class="name" text-anchor="middle">Your code</text>
+<text x="95.0" y="278.0" class="sub" text-anchor="middle">question in,</text>
+<text x="95.0" y="295.0" class="sub" text-anchor="middle">answer out</text>
+<path d="M95 222 V165 H226" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M95 322 V384 H226" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="230" y="72" width="900" height="170" rx="10" class="panel"/>
+<text x="250" y="97" class="group" text-anchor="start">Pipeline</text>
+<text x="326" y="97" class="sub" text-anchor="start">steps.py: runs steps in order over one shared state</text>
+<path d="M250 132 v72 a75 11 0 0 0 150 0 v-72" class="box"/><ellipse cx="325" cy="132" rx="75" ry="11" class="box"/>
+<text x="325" y="165" class="name" text-anchor="middle">Vector store</text>
+<text x="325" y="183" class="sub" text-anchor="middle">in memory,</text>
+<text x="325" y="199" class="sub" text-anchor="middle">Ollama embeddings</text>
+<rect x="455" y="130" width="130" height="76" rx="8" class="box"/>
+<text x="520.0" y="164.5" class="name" text-anchor="middle">Retrieve</text>
+<text x="520.0" y="182.5" class="sub" text-anchor="middle">nearest documents</text>
+<rect x="625" y="130" width="130" height="76" rx="8" class="box"/>
+<text x="690.0" y="164.5" class="name" text-anchor="middle">FormatDocs</text>
+<text x="690.0" y="182.5" class="sub" text-anchor="middle">joins their text</text>
+<rect x="795" y="130" width="130" height="76" rx="8" class="box"/>
+<text x="860.0" y="164.5" class="name" text-anchor="middle">Prompt</text>
+<text x="860.0" y="182.5" class="sub" text-anchor="middle">fills the template</text>
+<rect x="965" y="130" width="145" height="76" rx="8" class="box"/>
+<text x="1037.5" y="164.5" class="name" text-anchor="middle">CallModel</text>
+<text x="1037.5" y="182.5" class="sub" text-anchor="middle">one model call</text>
+<path d="M400 168 H451" class="line" marker-end="url(#a)"/>
+<path d="M585 168 H621" class="line" marker-end="url(#a)"/>
+<path d="M755 168 H791" class="line" marker-end="url(#a)"/>
+<path d="M925 168 H961" class="line" marker-end="url(#a)"/>
+<rect x="230" y="266" width="900" height="214" rx="10" class="panel"/>
+<text x="250" y="291" class="group" text-anchor="start">Agent</text>
+<text x="305" y="291" class="sub" text-anchor="start">agents.py: also a step, so it can sit inside a pipeline</text>
+<rect x="250" y="310" width="190" height="66" rx="8" class="box"/>
+<text x="345.0" y="339.5" class="name" text-anchor="middle">Memory</text>
+<text x="345.0" y="357.5" class="sub" text-anchor="middle">KeepAll, LastN, Summarise</text>
+<rect x="250" y="394" width="190" height="66" rx="8" class="box"/>
+<text x="345.0" y="423.5" class="name" text-anchor="middle">Observers</text>
+<text x="345.0" y="441.5" class="sub" text-anchor="middle">console log, JSONL trace</text>
+<rect x="530" y="310" width="230" height="150" rx="8" class="core"/>
+<text x="645.0" y="364.5" class="name" text-anchor="middle">Agent loop</text>
+<text x="645.0" y="382.5" class="sub" text-anchor="middle">1. call the model</text>
+<text x="645.0" y="399.5" class="sub" text-anchor="middle">2. run the tools it asks for</text>
+<text x="645.0" y="416.5" class="sub" text-anchor="middle">3. repeat until it answers</text>
+<rect x="880" y="310" width="230" height="150" rx="8" class="box"/>
+<text x="995.0" y="364.5" class="name" text-anchor="middle">ToolRegistry</text>
+<text x="995.0" y="382.5" class="sub" text-anchor="middle">finds a tool by name,</text>
+<text x="995.0" y="399.5" class="sub" text-anchor="middle">checks its arguments,</text>
+<text x="995.0" y="416.5" class="sub" text-anchor="middle">runs a Python function</text>
+<path d="M444 343 H526" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="485" y="334" class="sub" text-anchor="middle">history</text>
+<path d="M530 427 H444" class="line dash" marker-end="url(#a)"/>
+<text x="485" y="418" class="sub" text-anchor="middle">events</text>
+<path d="M760 360 H876" class="line" marker-end="url(#a)"/>
+<text x="818" y="351" class="sub" text-anchor="middle">tool call</text>
+<path d="M880 414 H764" class="line" marker-end="url(#a)"/>
+<text x="822" y="405" class="sub" text-anchor="middle">result</text>
+<rect x="250" y="516" width="860" height="56" rx="8" class="core"/>
+<text x="680.0" y="540.5" class="name" text-anchor="middle">BaseLLM</text>
+<text x="680.0" y="558.5" class="sub" text-anchor="middle">one interface for every model: generate(messages, tools)</text>
+<path d="M645 460 V512" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="655" y="501" class="sub" text-anchor="start">messages, tools / reply</text>
+<path d="M1110 168 H1158 V544 H1114" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="250" y="604" width="250" height="54" rx="8" class="box"/>
+<text x="375.0" y="627.5" class="name" text-anchor="middle">OpenAILLM</text>
+<text x="375.0" y="645.5" class="sub" text-anchor="middle">adapter</text>
+<path d="M375 572 V600" class="line" marker-end="url(#a)"/>
+<rect x="250" y="724" width="250" height="58" rx="8" class="ext"/>
+<text x="375.0" y="749.5" class="name" text-anchor="middle">OpenAI</text>
+<text x="375.0" y="767.5" class="sub" text-anchor="middle">Chat Completions API</text>
+<path d="M375 658 V720" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="555" y="604" width="250" height="54" rx="8" class="box"/>
+<text x="680.0" y="627.5" class="name" text-anchor="middle">AnthropicLLM</text>
+<text x="680.0" y="645.5" class="sub" text-anchor="middle">adapter, no tool calling yet</text>
+<path d="M680 572 V600" class="line" marker-end="url(#a)"/>
+<rect x="555" y="724" width="250" height="58" rx="8" class="ext"/>
+<text x="680.0" y="749.5" class="name" text-anchor="middle">Anthropic</text>
+<text x="680.0" y="767.5" class="sub" text-anchor="middle">Messages API</text>
+<path d="M680 658 V720" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="860" y="604" width="250" height="54" rx="8" class="box"/>
+<text x="985.0" y="627.5" class="name" text-anchor="middle">OllamaLLM</text>
+<text x="985.0" y="645.5" class="sub" text-anchor="middle">adapter</text>
+<path d="M985 572 V600" class="line" marker-end="url(#a)"/>
+<rect x="860" y="724" width="250" height="58" rx="8" class="ext"/>
+<text x="985.0" y="749.5" class="name" text-anchor="middle">Ollama</text>
+<text x="985.0" y="767.5" class="sub" text-anchor="middle">models on your machine</text>
+<path d="M985 658 V720" class="line" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="30" y="745" class="group" text-anchor="start">Model providers</text>
+<text x="30" y="763" class="sub" text-anchor="start">outside mingraph</text>
+</svg>

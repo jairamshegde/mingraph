@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 class StepLimitReached(Exception):
-    """The model was still asking for tools when the agent ran out of model calls."""
+    """The agent ran out of model calls before the model gave an answer."""
 
 
 class Observer:
@@ -163,8 +163,11 @@ class _CallingModel:
             return _Finished(None, "step limit")
         agent._announce("on_step_start", self.step)
         response = agent._llm.generate(agent._memory.messages(), agent._registry.tools)
-        agent._memory.add(response.message)
         agent._announce("on_model_reply", response)
+        if not response.message.tool_calls and not response.message.content.strip():
+            # No tool call and no text is not an answer: leave it out of memory and ask again.
+            return _CallingModel(self.step + 1)
+        agent._memory.add(response.message)
         if response.message.tool_calls:
             return _RunningTools(response.message, self.step)
         return _Finished(response.message.content, "answered")
