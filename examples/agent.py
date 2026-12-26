@@ -4,12 +4,19 @@
 """
 import sys
 
+from dotenv import load_dotenv
+
 from mingraph.agents import Agent, ConsoleLogger, TraceRecorder
 from mingraph.llm import BaseLLM
 from mingraph.providers import create_llm
 from mingraph.tools import Tool, ToolRegistry
 
-MODELS = {"openai": "gpt-6-luna", "ollama": "qwen3.5:2b-q8_0"}
+load_dotenv()
+
+MODELS = {
+    "openai": {"model": "gpt-6-luna", "reasoning_effort": "none"},
+    "ollama": {"model": "qwen3.5:2b-q8_0"},
+}
 
 
 @Tool
@@ -41,4 +48,4 @@ if __name__ == "__main__":
     provider = sys.argv[1] if len(sys.argv) > 1 else "ollama"
     if provider not in MODELS:
         raise ValueError(f"Unknown provider {provider!r}. Available providers: {', '.join(MODELS)}")
-    main(create_llm(provider, MODELS[provider]))
+    main(create_llm(provider, **MODELS[provider]))
