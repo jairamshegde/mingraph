@@ -6,8 +6,10 @@ import sys
 
 from mingraph.agents import Agent, ConsoleLogger, TraceRecorder
 from mingraph.llm import BaseLLM
-from mingraph.providers import OllamaLLM, OpenAILLM
+from mingraph.providers import create_llm
 from mingraph.tools import Tool, ToolRegistry
+
+MODELS = {"openai": "gpt-6-luna", "ollama": "qwen3.5:2b-q8_0"}
 
 
 @Tool
@@ -37,4 +39,6 @@ def main(llm: BaseLLM) -> None:
 
 if __name__ == "__main__":
     provider = sys.argv[1] if len(sys.argv) > 1 else "ollama"
-    main(OpenAILLM("gpt-5-mini") if provider == "openai" else OllamaLLM("qwen3.5:2b-q8_0"))
+    if provider not in MODELS:
+        raise ValueError(f"Unknown provider {provider!r}. Available providers: {', '.join(MODELS)}")
+    main(create_llm(provider, MODELS[provider]))
