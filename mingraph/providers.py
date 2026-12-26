@@ -193,3 +193,10 @@ def _reject_tool_lines(messages: list[Message], tools: Sequence[Tool]) -> None:
     for m in messages:
         if isinstance(m, ToolMessage) or (isinstance(m, AssistantMessage) and m.tool_calls):
             raise NotImplementedError("tool calls and results aren't translated for providers yet")
+
+
+def create_llm(provider: str, model: str) -> BaseLLM:
+    llm_providers = {"openai": OpenAILLM, "ollama": OllamaLLM, "anthropic": AnthropicLLM}
+    if provider not in llm_providers:
+        raise ValueError(f"Unknown provider {provider!r}. Available providers: {', '.join(llm_providers)}")
+    return llm_providers[provider](model)
